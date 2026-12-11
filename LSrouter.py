@@ -14,20 +14,20 @@ class LSrouter(Router):
     """Link state routing protocol implementation."""
 
     def __init__(self, addr, heartbeat_time):
-        Router.__init__(self, addr)  # Initialize base class - DO NOT REMOVE
+        Router.__init__(self, addr)  
         self.heartbeat_time = heartbeat_time
         self.last_time = 0
 
         self.seq_num = 0
-        self.port_info = {}             # port -> (neighbor_addr, cost)
-        self.local_links = {}           # neighbor_addr -> min_cost
-        self.best_port_for_nbr = {}     # neighbor_addr -> best_port
+        self.port_info = {}            
+        self.local_links = {}          
+        self.best_port_for_nbr = {}    
 
         init_payload = self._make_lsa_payload(self.addr, 0, {})
-        self.lsdb = {self.addr: (0, {})} # router_addr -> (seq_num, {nbr: cost})
+        self.lsdb = {self.addr: (0, {})} 
         self.lsdb_raw = {self.addr: init_payload}
         self.active_raw = {init_payload}
-        self.forwarding_table = {}      # dst_addr -> out_port
+        self.forwarding_table = {}     
 
     def _rebuild_local_links(self):
         """Rebuild local neighbor min-cost and best-port maps in one pass."""
@@ -143,7 +143,6 @@ class LSrouter(Router):
         self._recompute_forwarding_table()
         self._flood_payload(own_payload)
 
-        # Sync existing LSDB entries to the newly connected neighbor without re-serializing
         for origin, payload in self.lsdb_raw.items():
             if origin == self.addr:
                 continue
