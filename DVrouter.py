@@ -13,16 +13,16 @@ class DVrouter(Router):
     """Distance vector routing protocol implementation."""
 
     def __init__(self, addr, heartbeat_time):
-        Router.__init__(self, addr)  # Initialize base class - DO NOT REMOVE
+        Router.__init__(self, addr)  
         self.heartbeat_time = heartbeat_time
         self.last_time = 0
         self.INFINITY = 16
 
-        self.port_info = {}         # port -> (neighbor_addr, cost)
-        self.neighbor_vectors = {}  # neighbor_addr -> {dst_addr: cost}
-        self.neighbor_raw = {}      # neighbor_addr -> raw JSON string
-        self.dv = {self.addr: 0}    # dst_addr -> min_cost
-        self.forwarding_table = {}  # dst_addr -> out_port
+        self.port_info = {}         
+        self.neighbor_vectors = {}  
+        self.neighbor_raw = {}      
+        self.dv = {self.addr: 0}    
+        self.forwarding_table = {}  
 
     def _recompute_dv(self):
         """Recompute distance vector and forwarding table using Bellman-Ford."""
